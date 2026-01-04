@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "user",
+      "password": "user",
+      "role": "user"
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "name": "To Do"
+    },
+    {
+      "id": 2,
+      "name": "In Progress"
+    },
+    {
+      "id": 3,
+      "name": "Review"
+    },
+    {
+      "id": 4,
+      "name": "Done"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Task 1",
+      "description": "Description 1",
+      "stageId": 1,
+      "status": "Pending",
+      "priority": "High",
+      "assignee": "User1"
+    },
+    {
+      "id": 2,
+      "title": "Task 2",
+      "description": "Description 2",
+      "stageId": 2,
+      "status": "In Progress",
+      "priority": "Medium",
+      "assignee": "User2"
+    },
+    {
+      "id": 3,
+      "title": "Task 3",
+      "description": "Description 3",
+      "stageId": 4,
+      "status": "Done",
+      "priority": "Low",
+      "assignee": "User3"
+    }
+  ]
+}

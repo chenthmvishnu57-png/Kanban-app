@@ -1,0 +1,28 @@
+<h1>Settings</h1>
+
+<form class="add-stage" [formGroup]="stagesForm" (ngSubmit)="addStage()">
+  <input
+    type="text"
+    formControlName="stageName"
+    placeholder="New Stage Name"
+  />
+  <button type="submit">Add Stage</button>
+</form>
+
+<div class="stage-list">
+  <div class="stage-item" *ngFor="let stage of stages">
+    <input
+      type="text"
+      [value]="stage.name"
+      (input)="stage.name = $any($event.target).value"
+      class="stage-input"
+    />
+
+    <div class="stage-actions">
+      <button (click)="renameStage(stage)">Rename</button>
+      <button class="danger" (click)="removeStage(stage)">
+        Remove
+      </button>
+    </div>
+  </div>
+</div>

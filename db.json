@@ -1,0 +1,68 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "user",
+      "password": "user",
+      "role": "user"
+    }
+  ],
+  "stages": [
+    {
+      "id": 2,
+      "name": "In Progress"
+    },
+    {
+      "id": 4,
+      "name": "Done"
+    },
+    {
+      "id": 1767201699183,
+      "name": "Not started"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 2,
+      "title": "Task 2",
+      "description": "Description 2",
+      "stageId": 2,
+      "status": "In Progress",
+      "priority": "Medium",
+      "assignee": "User2"
+    },
+    {
+      "id": 3,
+      "title": "Task 3",
+      "description": "Description 3",
+      "stageId": 4,
+      "status": "Done",
+      "priority": "Low",
+      "assignee": "User3"
+    },
+    {
+      "id": 1767201647173,
+      "title": "bgjwug",
+      "description": "jwgj",
+      "stageId": "2",
+      "priority": "High",
+      "assignee": "dww",
+      "status": "Pending"
+    },
+    {
+      "id": 1767201732474,
+      "title": "payment",
+      "description": "payment control",
+      "stageId": "1767201699183",
+      "priority": "Medium",
+      "assignee": "vishnu",
+      "status": "Pending"
+    }
+  ]
+}

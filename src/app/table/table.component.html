@@ -1,0 +1,80 @@
+<h1 class="page-title">Tasks Table</h1>
+
+<div class="filter-bar">
+  <input
+    type="text"
+    placeholder="Search tasks..."
+    [(ngModel)]="searchTerm"
+    (input)="filterTasks()"
+  />
+
+  <select [(ngModel)]="filterStage" (change)="filterTasks()">
+    <option value="">All Stages</option>
+    <option *ngFor="let stage of stages" [value]="stage.id">
+      {{ stage.name }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="filterPriority" (change)="filterTasks()">
+    <option value="">All Priorities</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+
+  <select [(ngModel)]="filterAssignee" (change)="filterTasks()">
+    <option value="">All Assignees</option>
+    <option *ngFor="let assignee of getUniqueAssignees()">
+      {{ assignee }}
+    </option>
+  </select>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Stage</th>
+        <th>Priority</th>
+        <th>Assignee</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of paginatedTasks">
+        <td>{{ task.id }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ getStageName(task.stageId) }}</td>
+        <td>
+          <span class="badge {{ task.priority | lowercase }}">
+            {{ task.priority }}
+          </span>
+        </td>
+        <td>{{ task.assignee }}</td>
+        <td>{{ task.status }}</td>
+      </tr>
+
+      <tr *ngIf="paginatedTasks.length === 0">
+        <td colspan="7" class="no-data">No tasks found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination">
+  <button (click)="previousPage()" [disabled]="currentPage === 1">
+    Previous
+  </button>
+
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+    Next
+  </button>
+</div>

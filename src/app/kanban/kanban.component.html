@@ -1,0 +1,71 @@
+<h1 class="page-title">Kanban Board</h1>
+
+<button class="primary-btn" (click)="showAddForm = !showAddForm">
+  {{ showAddForm ? 'Close' : 'Add Task' }}
+</button>
+
+<div class="add-task-card" *ngIf="showAddForm">
+  <form [formGroup]="taskForm" (ngSubmit)="addTask()" class="task-form">
+    <input formControlName="title" placeholder="Title" />
+    <input formControlName="description" placeholder="Description" />
+
+    <select formControlName="stageId">
+      <option value="">Select Stage</option>
+      <option *ngFor="let stage of stages" [value]="stage.id">
+        {{ stage.name }}
+      </option>
+    </select>
+
+    <select formControlName="priority">
+      <option value="">Priority</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <input formControlName="assignee" placeholder="Assignee" />
+
+    <select formControlName="status">
+      <option value="">Status</option>
+      <option value="Pending">Pending</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Done">Done</option>
+    </select>
+
+    <button type="submit" class="primary-btn full-width">
+      Add Task
+    </button>
+  </form>
+</div>
+
+<div class="kanban-board" cdkDropListGroup>
+  <div
+    class="stage-column"
+    *ngFor="let stage of stages"
+    cdkDropList
+    [cdkDropListData]="getTasksForStage(stage.id)"
+    [cdkDropListConnectedTo]="getConnectedLists()"
+    (cdkDropListDropped)="drop($event, stage.id)"
+  >
+    <h2 class="stage-title">{{ stage.name }}</h2>
+
+    <div
+      class="task-card"
+      *ngFor="let task of getTasksForStage(stage.id)"
+      cdkDrag
+      [cdkDragData]="task"
+    >
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+
+      <div class="task-meta">
+        <span class="priority {{ task.priority | lowercase }}">
+          {{ task.priority }}
+        </span>
+        <span>{{ task.assignee }}</span>
+      </div>
+
+      <div class="status">{{ task.status }}</div>
+    </div>
+  </div>
+</div>

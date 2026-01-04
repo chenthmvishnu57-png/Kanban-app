@@ -1,0 +1,18 @@
+<div class="app-container">
+  <div class="header">
+    <button (click)="toggleTheme()">Toggle Theme</button>
+    <button *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+  </div>
+  <div *ngIf="isLoggedIn" class="content">
+    <nav mat-tab-nav-bar>
+      <a (click)="navigate('/dashboard')" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a (click)="navigate('/kanban')" routerLink="/kanban" routerLinkActive="active">Kanban</a>
+      <a (click)="navigate('/table')" routerLink="/table" routerLinkActive="active">Table</a>
+      <a (click)="navigate('/settings')" routerLink="/settings" routerLinkActive="active" *ngIf="isAdmin()">Settings</a>
+    </nav>
+    <router-outlet></router-outlet>
+  </div>
+  <div *ngIf="!isLoggedIn" class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
